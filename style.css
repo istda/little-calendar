@@ -1656,3 +1656,148 @@ footer {
     }
 
 }
+
+
+/* ==========================================
+   PRIVATE LOGIN SCREEN
+========================================== */
+
+.login-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 24px;
+    overflow-y: auto;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            #f8deed,
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            #e0ccf1,
+            transparent 45%
+        ),
+        #faf3fc;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 390px;
+
+    padding: 28px 24px;
+
+    background: white;
+    border: 1px solid #eadfed;
+    border-radius: 30px;
+
+    text-align: center;
+
+    box-shadow:
+        0 15px 60px rgba(75, 43, 94, 0.10);
+}
+
+.login-mascot {
+    width: 115px;
+    height: 115px;
+
+    object-fit: contain;
+
+    animation: mascotBounce 2s ease-in-out infinite;
+}
+
+.login-decoration {
+    color: #a78ab9;
+    font-size: 24px;
+    letter-spacing: 12px;
+
+    margin-bottom: 15px;
+}
+
+.login-card h1 {
+    font-family: Georgia, serif;
+    font-size: 33px;
+
+    letter-spacing: -1px;
+
+    margin: 12px 0;
+}
+
+.login-card p {
+    font-size: 13px;
+}
+
+.login-card form {
+    text-align: left;
+    margin-top: 25px;
+}
+
+.login-card button {
+    margin-top: 8px;
+}
+
+.login-card small {
+    display: block;
+
+    margin-top: 20px;
+
+    font-size: 10px;
+    color: var(--muted);
+}
+
+#loginError {
+    color: #ac416b;
+    font-size: 12px;
+    text-align: center;
+}
+
+.account-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+#cloudStatus {
+    display: inline-block;
+
+    background: #e9d9f5;
+    color: #79518e;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+#cloudStatus.connected {
+    background: #e2f3e8;
+    color: #35724d;
+}
+
+#cloudStatus.disconnected {
+    background: #f8deed;
+    color: #ac416b;
+}
+
+#logoutButton {
+    min-height: 30px;
+    padding: 5px 10px;
+    font-size: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-mascot {
+        animation: none;
+    }
+}
+
