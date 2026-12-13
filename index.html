@@ -8,17 +8,24 @@
 
     <title>Little Calendar</title>
 
+    <!-- STYLESHEETS -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="letters.css">
 
+    <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="config.js" defer></script>
     <script src="script.js" defer></script>
     <script src="cloud.js" defer></script>
+    <script src="letters.js" defer></script>
 </head>
 
 <body>
 
-    <!-- LOADING SCREEN -->
+    <!-- ==================================
+         LOADING SCREEN
+    =================================== -->
+
     <div id="loader" class="loading-screen">
         <span class="floating-flower flower-one">✿</span>
         <span class="floating-flower flower-two">❀</span>
@@ -28,6 +35,7 @@
         <div class="loading-content">
             <div id="loadingMascot" class="loading-mascot">
                 <span class="mascot-fallback">✿</span>
+
                 <img src="assets/kuromi-loading.png"
                      alt="Kuromi"
                      onerror="this.remove()">
@@ -65,7 +73,10 @@
         </div>
     </div>
 
-    <!-- LITTLE CALENDAR LOGIN -->
+    <!-- ==================================
+         LOGIN SCREEN
+    =================================== -->
+
     <section id="loginScreen" class="login-screen" hidden>
         <div class="login-card">
             <div class="login-decoration">✿ ❀ ✧</div>
@@ -83,6 +94,7 @@
             <form id="loginForm">
                 <label>
                     Email address
+
                     <input type="email"
                            id="loginEmail"
                            autocomplete="username"
@@ -92,6 +104,7 @@
 
                 <label>
                     Password
+
                     <input type="password"
                            id="loginPassword"
                            autocomplete="current-password"
@@ -112,11 +125,15 @@
         </div>
     </section>
 
-    <!-- MAIN WEBSITE -->
+    <!-- ==================================
+         MAIN WEBSITE
+    =================================== -->
+
     <div id="app" hidden>
         <main>
 
             <!-- HEADER -->
+
             <header class="app-header">
                 <div class="header-text">
                     <div class="eyebrow">
@@ -146,7 +163,10 @@
                 </div>
             </header>
 
-            <!-- HOME PAGE -->
+            <!-- ==================================
+                 HOME PAGE
+            =================================== -->
+
             <section id="home" class="page">
                 <article class="hero">
                     <span class="hero-flower">✿</span>
@@ -167,6 +187,7 @@
                 </article>
 
                 <!-- OVERVIEW -->
+
                 <div class="overview">
                     <button class="stat-card" data-page="plans">
                         <span class="stat-icon">▦</span>
@@ -188,6 +209,7 @@
                 </div>
 
                 <!-- UPCOMING PLANS -->
+
                 <div class="section-heading">
                     <h2>Upcoming plans</h2>
 
@@ -199,6 +221,7 @@
                 <div id="upcomingPlans"></div>
 
                 <!-- MEMORIES -->
+
                 <div class="section-heading">
                     <h2>Memories</h2>
 
@@ -210,6 +233,7 @@
                 <div id="memoryPreview" class="photo-grid"></div>
 
                 <!-- FUTURE GOALS -->
+
                 <div class="section-heading">
                     <h2>Future goals</h2>
 
@@ -236,7 +260,10 @@
                 </article>
             </section>
 
-            <!-- PLANS PAGE -->
+            <!-- ==================================
+                 PLANS PAGE
+            =================================== -->
+
             <section id="plans" class="page" hidden>
                 <div class="section-heading">
                     <div>
@@ -248,6 +275,7 @@
                 </div>
 
                 <!-- INTERACTIVE CALENDAR -->
+
                 <article class="card calendar-card">
                     <div class="calendar-header">
                         <button id="previousMonth"
@@ -300,6 +328,7 @@
                 </article>
 
                 <!-- FILTERS -->
+
                 <div class="filter-tabs">
                     <button class="filter active" data-filter="all">
                         All
@@ -330,7 +359,10 @@
                 <div id="allPlans"></div>
             </section>
 
-            <!-- MEMORIES PAGE -->
+            <!-- ==================================
+                 MEMORIES PAGE
+            =================================== -->
+
             <section id="memories" class="page" hidden>
                 <div class="eyebrow">MOMENTS WORTH KEEPING</div>
 
@@ -366,7 +398,10 @@
                 </p>
             </section>
 
-            <!-- GOALS PAGE -->
+            <!-- ==================================
+                 GOALS PAGE
+            =================================== -->
+
             <section id="goals" class="page" hidden>
                 <div class="eyebrow">GOOD THINGS TAKE TIME</div>
 
@@ -395,6 +430,7 @@
 
                     <label>
                         Goal
+
                         <input id="goalName"
                                placeholder="Something to achieve..."
                                maxlength="150"
@@ -403,6 +439,7 @@
 
                     <label>
                         Category
+
                         <select id="goalCategory">
                             <option>Personal</option>
                             <option>Travel</option>
@@ -415,6 +452,7 @@
 
                     <label>
                         Target date (optional)
+
                         <input type="date" id="goalDate">
                     </label>
 
@@ -440,15 +478,104 @@
                 <div id="goalList"></div>
             </section>
 
-            <!-- FOOTER -->
+            <!-- ==================================
+                 LITTLE LETTERS PAGE
+            =================================== -->
+
+            <section id="letters" class="page" hidden>
+                <div class="eyebrow">WORDS WORTH KEEPING</div>
+
+                <div class="letters-heading">
+                    <div>
+                        <h2 class="page-title">Little Letters</h2>
+
+                        <p class="page-description">
+                            Thoughts, reminders, and words worth keeping.
+                        </p>
+                    </div>
+
+                    <img src="assets/kuromi.png"
+                         alt=""
+                         onerror="this.remove()">
+                </div>
+
+                <article class="letter-banner">
+                    <span class="letter-banner-flower">✿</span>
+
+                    <div class="eyebrow">A LITTLE SOMETHING</div>
+
+                    <h3>Some words deserve to stay.</h3>
+
+                    <p>
+                        Write something today, or save it
+                        for another day.
+                    </p>
+
+                    <button id="writeLetter">
+                        ✎ Write a letter
+                    </button>
+                </article>
+
+                <!-- LETTER STATISTICS -->
+
+                <div class="letter-stats">
+                    <div>
+                        <strong id="receivedCount">0</strong>
+                        <span>Received</span>
+                    </div>
+
+                    <div>
+                        <strong id="sentCount">0</strong>
+                        <span>Sent</span>
+                    </div>
+
+                    <div>
+                        <strong id="draftCount">0</strong>
+                        <span>Drafts</span>
+                    </div>
+                </div>
+
+                <!-- LETTER FILTER TABS -->
+
+                <div class="letter-tabs">
+                    <button class="letter-tab active"
+                            data-letter-tab="received">
+                        Received
+                    </button>
+
+                    <button class="letter-tab"
+                            data-letter-tab="sent">
+                        Sent
+                    </button>
+
+                    <button class="letter-tab"
+                            data-letter-tab="drafts">
+                        Drafts
+                    </button>
+                </div>
+
+                <div id="letterList"></div>
+            </section>
+
+            <!-- ==================================
+                 FOOTER
+            =================================== -->
+
             <footer>
                 <div class="footer-flowers">✿ ❀ ✿</div>
                 Little Calendar · Kei & Tyra
             </footer>
+
         </main>
 
-        <!-- BOTTOM NAVIGATION -->
+        <!-- ==================================
+             BOTTOM NAVIGATION
+        =================================== -->
+
         <nav class="bottom-nav" aria-label="Main navigation">
+
+            <!-- HOME -->
+
             <button class="nav-item active" data-page="home">
                 <svg viewBox="0 0 24 24">
                     <path d="M3 10l9-7 9 7v10H3z"/>
@@ -457,6 +584,8 @@
 
                 <span>Home</span>
             </button>
+
+            <!-- PLANS -->
 
             <button class="nav-item" data-page="plans">
                 <svg viewBox="0 0 24 24">
@@ -468,6 +597,8 @@
                 <span>Plans</span>
             </button>
 
+            <!-- MEMORIES -->
+
             <button class="nav-item" data-page="memories">
                 <svg viewBox="0 0 24 24">
                     <rect x="3" y="3" width="18" height="18" rx="4"/>
@@ -478,6 +609,8 @@
                 <span>Memories</span>
             </button>
 
+            <!-- GOALS -->
+
             <button class="nav-item" data-page="goals">
                 <svg viewBox="0 0 24 24">
                     <path d="M12 21V10"/>
@@ -487,10 +620,31 @@
 
                 <span>Goals</span>
             </button>
+
+            <!-- LETTERS -->
+
+            <button class="nav-item" data-page="letters">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="3"/>
+                    <path d="M3 7l9 6 9-6"/>
+                </svg>
+
+                <span>Letters</span>
+
+                <span id="letterBadge"
+                      class="letter-badge"
+                      hidden>
+                    0
+                </span>
+            </button>
+
         </nav>
     </div>
 
-    <!-- ADD / EDIT PLAN -->
+    <!-- ==================================
+         ADD / EDIT PLAN
+    =================================== -->
+
     <dialog id="planDialog">
         <form id="planForm">
             <div class="section-heading">
@@ -508,6 +662,7 @@
 
             <label>
                 Plan name
+
                 <input id="planTitle"
                        placeholder="Cafe hopping, movie afternoon..."
                        maxlength="100"
@@ -517,16 +672,21 @@
             <div class="form-row">
                 <label>
                     Date
-                    <input type="date" id="planDate" required>
+
+                    <input type="date"
+                           id="planDate"
+                           required>
                 </label>
 
                 <label>
                     Time
+
                     <input type="time" id="planTime">
                 </label>
             </div>
 
             <!-- PLAN INITIATOR -->
+
             <fieldset class="initiator-field">
                 <legend>Initiated by</legend>
 
@@ -561,6 +721,7 @@
 
             <label>
                 Category
+
                 <select id="planCategory">
                     <option>Hangout</option>
                     <option>Food & Cafe</option>
@@ -574,6 +735,7 @@
 
             <label>
                 Location
+
                 <input id="planLocation"
                        maxlength="150"
                        placeholder="Where are we going?">
@@ -581,6 +743,7 @@
 
             <label>
                 Estimated budget (₱)
+
                 <input id="planBudget"
                        type="number"
                        min="0"
@@ -590,6 +753,7 @@
 
             <label>
                 Notes
+
                 <textarea id="planNotes"
                           rows="4"
                           maxlength="1000"
@@ -609,7 +773,10 @@
         </form>
     </dialog>
 
-    <!-- SELECTED CALENDAR DAY -->
+    <!-- ==================================
+         SELECTED CALENDAR DAY
+    =================================== -->
+
     <dialog id="dayDialog">
         <div class="section-heading">
             <h2 id="selectedDateTitle">Daily plans</h2>
@@ -628,7 +795,10 @@
         </button>
     </dialog>
 
-    <!-- PHOTO VIEWER -->
+    <!-- ==================================
+         PHOTO VIEWER
+    =================================== -->
+
     <dialog id="photoDialog">
         <div class="section-heading">
             <strong>Memory</strong>
@@ -645,7 +815,260 @@
         <p id="fullCaption"></p>
     </dialog>
 
-    <!-- NOTIFICATION -->
+    <!-- ==================================
+         WRITE A LETTER
+    =================================== -->
+
+    <dialog id="letterEditor">
+        <form id="letterForm">
+            <div class="section-heading">
+                <h2 id="letterEditorTitle">
+                    Write a letter ✿
+                </h2>
+
+                <button type="button"
+                        id="closeLetterEditor"
+                        class="icon-button">
+                    ×
+                </button>
+            </div>
+
+            <input type="hidden" id="letterId">
+
+            <!-- LETTER ADDRESS -->
+
+            <div class="letter-address">
+                <div>
+                    <small>FROM</small>
+                    <strong id="letterFrom"></strong>
+                </div>
+
+                <span>→</span>
+
+                <div>
+                    <small>TO</small>
+                    <strong id="letterTo"></strong>
+                </div>
+            </div>
+
+            <label>
+                Letter title
+
+                <input id="letterTitle"
+                       maxlength="150"
+                       placeholder="Give your letter a title..."
+                       required>
+            </label>
+
+            <!-- STATIONERY -->
+
+            <label>Choose stationery</label>
+
+            <div class="stationery-options">
+                <button type="button"
+                        class="stationery-option"
+                        data-letter-theme="lavender">
+                    <span class="swatch lavender">✿</span>
+                    Lavender
+                </button>
+
+                <button type="button"
+                        class="stationery-option"
+                        data-letter-theme="pink">
+                    <span class="swatch pink">❀</span>
+                    Pink
+                </button>
+
+                <button type="button"
+                        class="stationery-option"
+                        data-letter-theme="floral">
+                    <span class="swatch floral">✿</span>
+                    Floral
+                </button>
+
+                <button type="button"
+                        class="stationery-option selected"
+                        data-letter-theme="kuromi">
+                    <span class="swatch kuromi">✧</span>
+                    Kuromi
+                </button>
+
+                <button type="button"
+                        class="stationery-option"
+                        data-letter-theme="cream">
+                    <span class="swatch cream">❋</span>
+                    Vintage
+                </button>
+            </div>
+
+            <!-- LETTER PAPER -->
+
+            <div id="writingPaper"
+                 class="writing-paper theme-kuromi">
+
+                <div class="paper-decoration">
+                    ✿ ❀ ✿
+                </div>
+
+                <textarea id="letterBody"
+                          rows="10"
+                          maxlength="15000"
+                          aria-label="Letter contents"
+                          placeholder="Write whatever is on your mind..."
+                          required></textarea>
+
+                <div id="letterCharacterCount"
+                     class="character-count">
+                    0 / 15000
+                </div>
+            </div>
+
+            <!-- OPENING OPTIONS -->
+
+            <label>
+                When can this letter be opened?
+
+                <select id="letterDelivery">
+                    <option value="now">
+                        Open anytime
+                    </option>
+
+                    <option value="scheduled">
+                        Open on a specific date
+                    </option>
+
+                    <option value="openwhen">
+                        Open when...
+                    </option>
+                </select>
+            </label>
+
+            <!-- SCHEDULED LETTER -->
+
+            <div id="scheduledFields" hidden>
+                <label>
+                    Opening date and time
+
+                    <input type="datetime-local"
+                           id="letterUnlock">
+                </label>
+
+                <p class="storage-note">
+                    Uses your device's time zone.
+                    Contents remain locked until the selected time.
+                </p>
+            </div>
+
+            <!-- OPEN WHEN LETTER -->
+
+            <div id="openWhenFields" hidden>
+                <label>
+                    Opening instruction
+
+                    <input id="letterCondition"
+                           maxlength="200"
+                           placeholder="Open when you need encouragement">
+                </label>
+
+                <p class="storage-note">
+                    This is an instruction, not a technical lock.
+                </p>
+            </div>
+
+            <!-- LETTER ACTIONS -->
+
+            <div class="letter-editor-actions">
+                <button type="submit"
+                        name="letterAction"
+                        value="draft"
+                        class="secondary"
+                        formnovalidate>
+                    Save draft
+                </button>
+
+                <button type="submit"
+                        name="letterAction"
+                        value="send">
+                    Seal & send ✿
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- ==================================
+         ANIMATED ENVELOPE VIEWER
+    =================================== -->
+
+    <dialog id="letterViewer">
+        <div class="section-heading">
+            <strong id="viewerHeading">
+                Little Letters
+            </strong>
+
+            <button id="closeLetterViewer"
+                    class="icon-button"
+                    aria-label="Close letter">
+                ×
+            </button>
+        </div>
+
+        <!-- ANIMATED ENVELOPE -->
+
+        <div id="envelopeStage"
+             class="envelope-stage theme-kuromi">
+
+            <button type="button"
+                    id="animatedEnvelope"
+                    class="animated-envelope"
+                    aria-label="Open envelope">
+
+                <span class="envelope-back"></span>
+
+                <span class="envelope-paper">
+                    <span>✿</span>
+
+                    <strong id="envelopePaperTitle">
+                        A little letter
+                    </strong>
+
+                    <small>Little Calendar</small>
+                </span>
+
+                <span class="envelope-front"></span>
+                <span class="envelope-flap"></span>
+                <span class="envelope-seal">✿</span>
+            </button>
+        </div>
+
+        <p id="envelopeInstruction">
+            Tap the envelope to open.
+        </p>
+
+        <!-- REVEALED LETTER -->
+
+        <div id="letterReveal" hidden>
+            <article id="revealedPaper"
+                     class="revealed-paper theme-kuromi">
+
+                <div class="paper-decoration">
+                    ✿ ❀ ✿
+                </div>
+
+                <h2 id="revealedTitle"></h2>
+
+                <p id="revealedDate"></p>
+
+                <div id="revealedBody"></div>
+
+                <div id="revealedSignature"></div>
+            </article>
+        </div>
+    </dialog>
+
+    <!-- ==================================
+         TOAST NOTIFICATION
+    =================================== -->
+
     <div id="toast"
          role="status"
          aria-live="polite">
