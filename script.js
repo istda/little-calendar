@@ -109,8 +109,8 @@ function notify(message) {
 // APPLICATION DATA
 // ==========================================
 
-let plans = loadData(STORAGE.plans);
-let goals = loadData(STORAGE.goals);
+let plans = [];
+let goals = [];
 
 let photos = [];
 
@@ -2512,30 +2512,6 @@ function updateTodayLabel() {
 }
 
 // ==========================================
-// SYNCHRONIZE LOCAL BROWSER TABS
-// ==========================================
-
-window.addEventListener("storage", event => {
-
-    if (event.key === STORAGE.plans) {
-
-        plans = loadData(STORAGE.plans);
-
-        renderPlans();
-
-    }
-
-    if (event.key === STORAGE.goals) {
-
-        goals = loadData(STORAGE.goals);
-
-        renderGoals();
-
-    }
-
-});
-
-// ==========================================
 // INITIALIZE WEBSITE
 // ==========================================
 
@@ -2553,4 +2529,3 @@ function initialize() {
 
 }
 
-initialize();
